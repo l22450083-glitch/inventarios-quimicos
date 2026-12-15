@@ -1,0 +1,891 @@
+:root {
+  --verde-modelo: #14532D;
+  --verde-claro: #E8F5E9;
+  --azul-modelo: #1746A2;
+  --fondo: #F1F5F9;
+  --texto: #1E293B;
+  --borde: #CBD5E1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Encabezado Superior */
+header {
+  background: linear-gradient(120deg, var(--verde-modelo), var(--azul-modelo));
+  color: white;
+  padding: 18px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.marca { display: flex; align-items: center; gap: 14px; }
+.logo { font-size: 30px; background: rgba(255,255,255,.18); border-radius: 12px; padding: 8px 12px; }
+header h1 { font-size: 22px; font-weight: 700; }
+header p { opacity: .9; font-size: 13px; margin-top: 2px; }
+
+.header-acciones { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.etiqueta {
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.35);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.badge-sesion {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.35);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Layout Principal */
+.contenedor { display: flex; min-height: calc(100vh - 80px); }
+
+nav {
+  background: white;
+  width: 230px;
+  padding: 25px 15px;
+  border-right: 1px solid var(--borde);
+  flex-shrink: 0;
+}
+
+.nav-titulo {
+  font-size: 11px;
+  color: #64748B;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin: 5px 12px 14px;
+}
+
+.nav-boton {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  text-align: left;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all .2s;
+}
+
+.nav-boton:hover, .nav-boton.activo {
+  background: var(--verde-claro);
+  color: var(--verde-modelo);
+  font-weight: 700;
+}
+
+main { flex: 1; padding: 28px; min-width: 0; overflow-y: auto; }
+.pagina { display: none; }
+.pagina.visible { display: block; }
+
+.bienvenida { margin-bottom: 22px; }
+.bienvenida h2 { font-size: 24px; color: #0F172A; margin-bottom: 5px; }
+.bienvenida p { color: #64748B; font-size: 14px; }
+
+/* Indicadores */
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.indicador {
+  background: white;
+  border-radius: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--borde);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.indicador h3 { font-size: 13px; color: #64748B; margin-bottom: 8px; font-weight: 600; }
+.numero { font-size: 30px; color: var(--verde-modelo); font-weight: 800; }
+
+/* Tarjetas */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 18px;
+}
+
+.tarjeta {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 22px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+}
+
+.tarjeta-area {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tarjeta-area .icono { font-size: 38px; margin-bottom: 10px; }
+.tarjeta-area h3 { color: var(--azul-modelo); font-size: 16px; margin-bottom: 6px; }
+.tarjeta-area p { color: #64748B; font-size: 13px; margin-bottom: 14px; }
+
+.badge-pendiente {
+  background: #E0F2FE;
+  color: #0369A1;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 8px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+/* Botones */
+.boton {
+  background: var(--azul-modelo);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background .2s;
+}
+
+.boton:hover { background: #10377F; }
+.boton-verde { background: var(--verde-modelo); }
+.boton-verde:hover { background: #0D4021; }
+.boton-rojo { background: #DC2626; }
+.boton-rojo:hover { background: #B91C1C; }
+
+/* Tablas */
+.contenedor-tabla {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+  overflow-x: auto;
+  margin-top: 15px;
+  margin-bottom: 28px;
+}
+
+table.tabla-control { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+table.tabla-control th { background: #F8FAFC; padding: 14px 16px; border-bottom: 2px solid #E2E8F0; color: #475569; font-weight: 700; }
+table.tabla-control td { padding: 13px 16px; border-bottom: 1px solid #E2E8F0; }
+
+/* Tabla Oficial Estilo Excel */
+.panel-oficial {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #0F172A;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  overflow: hidden;
+  margin-top: 25px;
+}
+
+.membrete-oficial {
+  background: #000000;
+  color: white;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 3px solid #D97706;
+}
+
+.abinbev-marca { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 900; }
+.abinbev-circulo { width: 20px; height: 20px; border-radius: 50%; background: #EAB308; border: 3px solid #F59E0B; }
+.abinbev-slogan { font-size: 10px; color: #FCD34D; margin-top: 2px; }
+
+.barra-metadatos {
+  background: #111827;
+  color: #E2E8F0;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 13px;
+}
+
+.caja-blanca-depto {
+  background: white;
+  color: black;
+  font-weight: 900;
+  padding: 4px 16px;
+  border-radius: 4px;
+}
+
+.barra-acciones-supervisor {
+  background: #F8FAFC;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--borde);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tabla-visual-wrap { overflow-x: auto; width: 100%; }
+table.tabla-excel-oficial { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1050px; }
+table.tabla-excel-oficial th, table.tabla-excel-oficial td {
+  border: 1px solid #94A3B8;
+  padding: 9px 10px;
+  text-align: center;
+}
+
+.th-celeste { background: #00A0E9; color: white; font-weight: 700; }
+.th-azul { background: #0284C7; color: white; font-weight: 700; }
+.th-naranja { background: #F97316; color: white; font-weight: 800; }
+.th-bronce { background: #92400E; color: white; font-weight: 700; }
+.th-gris { background: #475569; color: white; font-weight: 700; }
+
+/* Modales */
+.modal-fondo {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.65);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-caja {
+  background: white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 580px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.modal-header {
+  background: #111827;
+  color: white;
+  padding: 16px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modal-cuerpo { padding: 22px; max-height: 72vh; overflow-y: auto; }
+.campo-grupo { margin-bottom: 14px; }
+.campo-grupo label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+.campo-grupo input, .campo-grupo select, .campo-grupo textarea {
+  width: 100%; padding: 8px 12px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 13px;
+}
+
+.modal-footer {
+  background: #F8FAFC;
+  padding: 14px 22px;
+  border-top: 1px solid var(--borde);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+Paso 4: Copia y pega el código de templates/index.html
+Abre templates/index.html, pega este código completo y presiona Ctrl + S:
+
+HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma Ambiental - Inventarios Químicos Grupo Modelo</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div class="marca">
+      <div class="logo">🌿</div>
+      <div>
+        <h1>Inventarios Químicos</h1>
+        <p>Gestión y supervisión ambiental de materiales • Planta Zacatecas</p>
+      </div>
+    </div>
+    <div class="header-acciones">
+      <button type="button" id="btnIngresarSupervisor" class="boton" style="background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.4);" onclick="abrirModalLogin()">
+        🔐 Acceso Supervisor
+      </button>
+      <div id="infoSupervisorActivo" class="badge-sesion">
+        <span>👤 <span id="lblCorreoSupervisor"></span></span>
+        <button type="button" onclick="cerrarSesionSupervisor()" style="background:#DC2626; color:white; border:none; border-radius:10px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer;">Salir</button>
+      </div>
+      <div class="etiqueta">PLATAFORMA AMBIENTAL</div>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <nav>
+      <div class="nav-titulo">MENÚ PRINCIPAL</div>
+      <button type="button" class="nav-boton activo" onclick="mostrarPagina('inicio', this)">🏠 Inicio</button>
+      <button type="button" class="nav-boton" onclick="mostrarPagina('areas', this)">🏢 Áreas</button>
+      <button type="button" class="nav-boton" onclick="mostrarPagina('supervision', this)">🛡️ Supervisión Ambiental</button>
+    </nav>
+
+    <main>
+      <!-- PÁGINA INICIO -->
+      <section id="inicio" class="pagina visible">
+        <div class="bienvenida">
+          <h2>¡Bienvenido al Módulo de Supervisión Ambiental! 🌎</h2>
+          <p>Supervisión, carga y seguimiento visual de sustancias químicas en cumplimiento con NOM-018-STPS-2015.</p>
+        </div>
+        <div class="resumen">
+          <div class="indicador">
+            <h3>Áreas operativas</h3>
+            <div class="numero">13</div>
+          </div>
+          <div class="indicador">
+            <h3>Inventarios pendientes</h3>
+            <div class="numero" id="totalPendientesInicio">2</div>
+          </div>
+        </div>
+        <div class="tarjetas" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+          <div class="tarjeta">
+            <h3 style="margin-bottom:8px;">🏢 Áreas de la empresa</h3>
+            <p style="color:#64748B; font-size:14px; margin-bottom:14px;">Selecciona tu departamento para gestionar su inventario químico oficial o corregir observaciones.</p>
+            <button type="button" class="boton" onclick="mostrarPagina('areas')">Ir a Áreas →</button>
+          </div>
+          <div class="tarjeta">
+            <h3 style="margin-bottom:8px;">🛡️ Supervisión Ambiental</h3>
+            <p style="color:#64748B; font-size:14px; margin-bottom:14px;">Revisa la tabla de inventarios recibidos y valida las sustancias en pantalla.</p>
+            <button type="button" class="boton boton-verde" onclick="mostrarPagina('supervision')">Ver Supervisión →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA ÁREAS -->
+      <section id="areas" class="pagina">
+        <div class="bienvenida">
+          <h2>🏢 Inventarios químicos por área</h2>
+          <p>Selecciona tu departamento para consultar o actualizar su inventario químico.</p>
+        </div>
+        <div class="tarjetas" id="gridAreas"></div>
+      </section>
+
+      <!-- PÁGINA DETALLE DEL ÁREA -->
+      <section id="detalleArea" class="pagina">
+        <div style="margin-bottom:15px;">
+          <button type="button" class="boton" style="background:#475569;" onclick="mostrarPagina('areas')">← Volver a Áreas</button>
+        </div>
+        <div class="bienvenida" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 id="tituloDetalleArea">🏢 Área</h2>
+            <p>Consulta y actualiza las sustancias químicas registradas en este departamento.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="boton" style="background:#0284C7;" onclick="abrirModalNuevaSustancia()">➕ Agregar Sustancia</button>
+          </div>
+        </div>
+        <div id="avisoObservacionesArea" style="display:none; background:#FEF3C7; border:2px solid #F59E0B; border-left:8px solid #D97706; border-radius:12px; padding:16px 20px; margin-bottom:20px; color:#92400E;">
+          <strong>⚠️ Observaciones detectadas por Supervisión Ambiental:</strong>
+          <p id="mensajeObservacionesArea" style="margin-top:6px; font-size:14px;"></p>
+        </div>
+        <div id="avisoAprobadoArea" style="display:none; background:#DCFCE7; border:2px solid #22C55E; border-left:8px solid #15803D; border-radius:12px; padding:16px 20px; margin-bottom:20px; color:#14532D;">
+          <strong>✅ Tu inventario químico ha sido aprobado sin observaciones.</strong>
+        </div>
+        <div class="contenedor-tabla">
+          <table class="tabla-control">
+            <thead>
+              <tr>
+                <th>Sustancia</th>
+                <th>Ubicación</th>
+                <th>Mín / Máx</th>
+                <th>Consumo Diario</th>
+                <th>Peligr. / Pictograma</th>
+                <th>Palabra Adv.</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaSustanciasArea"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PÁGINA SUPERVISIÓN AMBIENTAL -->
+      <section id="supervision" class="pagina">
+        <div class="bienvenida">
+          <h2>🛡️ Supervisión Ambiental</h2>
+          <p>Revisión, validación oficial y seguimiento de inventarios químicos por departamento.</p>
+        </div>
+        <div class="resumen">
+          <div class="indicador">
+            <h3>📋 Inventarios pendientes</h3>
+            <div class="numero" id="contPendientes">0</div>
+          </div>
+          <div class="indicador">
+            <h3>✅ Inventarios aprobados</h3>
+            <div class="numero" style="color:#0F5132;" id="contAprobados">0</div>
+          </div>
+          <div class="indicador">
+            <h3>⚠️ Con observaciones</h3>
+            <div class="numero" style="color:#B45309;" id="contObservaciones">0</div>
+          </div>
+        </div>
+        <div class="bienvenida">
+          <h3 style="margin-bottom: 4px;">Inventarios recibidos</h3>
+          <p>Archivos cargados por los diferentes departamentos de la empresa.</p>
+        </div>
+        <div class="contenedor-tabla">
+          <table class="tabla-control">
+            <thead>
+              <tr>
+                <th>Departamento</th>
+                <th>Archivo / Documento</th>
+                <th>Fecha</th>
+                <th>Estatus</th>
+                <th style="text-align:center;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaSupervision"></tbody>
+          </table>
+        </div>
+
+        <!-- PANEL VISUAL OFICIAL -->
+        <div id="panelVisualInventario" style="display: none;" class="panel-oficial">
+          <div class="membrete-oficial">
+            <div>
+              <div class="abinbev-marca"><div class="abinbev-circulo"></div> ABInBev</div>
+              <div class="abinbev-slogan">To a Future With More Cheers</div>
+            </div>
+            <div><h3>Inventario de Sustancias Químicas Peligrosas</h3></div>
+            <div style="font-size:12px; font-weight:800; color:#FCD34D;">GRUPO MODELO<br>PLANTA ZACATECAS</div>
+          </div>
+          <div class="barra-metadatos">
+            <div><strong>ELABORÓ:</strong> José Alfredo Pacheco Gutiérrez</div>
+            <div><strong>ÁREA:</strong> <span class="caja-blanca-depto" id="metaArea">PEOPLE</span></div>
+            <div><strong>FECHA:</strong> <span id="metaFecha"></span></div>
+          </div>
+          <div class="barra-acciones-supervisor">
+            <div>
+              <strong>Estatus:</strong>
+              <span id="badgeEstatusVisual" style="margin-left:6px; padding:4px 12px; border-radius:12px; font-size:12px; font-weight:800;"></span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" onclick="abrirModalNuevaSustancia()" class="boton" style="background:#0284C7;">➕ Agregar Sustancia</button>
+              <button type="button" onclick="darVistoBueno()" class="boton" style="background:#16A34A;">✅ Dar Visto Bueno</button>
+              <button type="button" onclick="abrirModalObservaciones()" class="boton" style="background:#D97706;">⚠️ Con observaciones</button>
+            </div>
+          </div>
+          <div class="tabla-visual-wrap">
+            <table class="tabla-excel-oficial">
+              <thead>
+                <tr>
+                  <th class="th-celeste">Área</th>
+                  <th class="th-celeste">Sustancia</th>
+                  <th class="th-celeste">Ubicación</th>
+                  <th class="th-celeste">Inv. Mín</th>
+                  <th class="th-celeste">Inv. Máx</th>
+                  <th class="th-celeste">Consumo Diario</th>
+                  <th class="th-azul">Clase de Peligro</th>
+                  <th class="th-naranja">PICTOGRAMA SGA</th>
+                  <th class="th-bronce">Palabra Advertencia</th>
+                  <th class="th-bronce">HDS / EPP</th>
+                  <th class="th-gris">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoTablaExcelOficial"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL AGREGAR / EDITAR SUSTANCIA -->
+  <div id="modalEditar" class="modal-fondo">
+    <div class="modal-caja">
+      <div class="modal-header">
+        <span id="modalTitulo">➕ Agregar Sustancia Química</span>
+        <button type="button" onclick="cerrarModal()" style="background:transparent; border:none; color:white; font-size:20px; cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <input type="hidden" id="editIndex" value="-1">
+        <div class="campo-grupo">
+          <label>Nombre de la sustancia:</label>
+          <input type="text" id="editNombre" placeholder="Ej. Hipoclorito de Sodio">
+        </div>
+        <div class="campo-grupo">
+          <label>Ubicación en planta:</label>
+          <input type="text" id="editUbicacion" placeholder="Ej. Almacén Químico">
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px;">
+          <div class="campo-grupo"><label>Inv. Mínimo:</label><input type="text" id="editMin" value="5 L"></div>
+          <div class="campo-grupo"><label>Inv. Máximo:</label><input type="text" id="editMax" value="20 L"></div>
+          <div class="campo-grupo"><label>Consumo Diario:</label><input type="text" id="editConsumo" value="1 L"></div>
+        </div>
+        <div class="campo-grupo">
+          <label>Clase de Peligro:</label>
+          <input type="text" id="editClase" placeholder="Ej. Corrosivo para metales / Irritante">
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+          <div class="campo-grupo">
+            <label>Pictograma SGA:</label>
+            <select id="editPictograma">
+              <option value="🧪 Corrosión">🧪 Corrosión</option>
+              <option value="❗ Exclamación">❗ Exclamación</option>
+              <option value="🔥 Inflamable">🔥 Inflamable</option>
+              <option value="☠️ Toxicidad Aguda">☠️ Toxicidad Aguda</option>
+              <option value="🐟 Medio Ambiente">🐟 Medio Ambiente</option>
+              <option value="⚠️ Peligro Salud">⚠️ Peligro Salud</option>
+            </select>
+          </div>
+          <div class="campo-grupo">
+            <label>Palabra de Advertencia:</label>
+            <select id="editPalabra">
+              <option value="Peligro">Peligro</option>
+              <option value="Atención">Atención</option>
+              <option value="Sin clasificación">Sin clasificación</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="cerrarModal()" class="boton" style="background:#64748B;">Cancelar</button>
+        <button type="button" onclick="guardarSustancia()" class="boton boton-verde">💾 Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL OBSERVACIONES -->
+  <div id="modalObservaciones" class="modal-fondo">
+    <div class="modal-caja">
+      <div class="modal-header" style="background:#B45309;">
+        <span>⚠️ Escribir Observaciones</span>
+        <button type="button" onclick="cerrarModalObs()" style="background:transparent; border:none; color:white; font-size:20px; cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <div class="campo-grupo">
+          <label>Detalle de observaciones para el área:</label>
+          <textarea id="txtObservaciones" rows="4" placeholder="Escribe qué debe corregirse..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="cerrarModalObs()" class="boton" style="background:#64748B;">Cancelar</button>
+        <button type="button" onclick="guardarObservaciones()" class="boton" style="background:#D97706;">Enviar Observaciones</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN -->
+  <div id="modalLoginSupervisor" class="modal-fondo">
+    <div class="modal-caja" style="max-width:420px;">
+      <div class="modal-header" style="background:#14532D;">
+        <span>🔐 Acceso Supervisor</span>
+        <button type="button" onclick="cerrarModalLogin()" style="background:transparent; border:none; color:white; font-size:20px; cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <div class="campo-grupo">
+          <label>Correo corporativo:</label>
+          <input type="email" id="txtCorreoSupervisor" placeholder="nombre@ab-inbev.com">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="cerrarModalLogin()" class="boton" style="background:#64748B;">Cancelar</button>
+        <button type="button" onclick="autenticarSupervisor()" class="boton boton-verde">Ingresar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AREAS = [
+      { id: "PEOPLE", icono: "👥" },
+      { id: "MEDIO AMBIENTE", icono: "🌿" },
+      { id: "INGENIERIA", icono: "⚙️" },
+      { id: "ENVASADO", icono: "📦" },
+      { id: "COCIMIENTOS", icono: "🍺" },
+      { id: "MNE", icono: "⚡" },
+      { id: "SYE", icono: "🔧" },
+      { id: "CALIDAD", icono: "🔍" },
+      { id: "LOGISTICA", icono: "🚚" },
+      { id: "LABORATORIO CENTRAL", icono: "🧪" },
+      { id: "SERVICIO MEDICO", icono: "🩺" },
+      { id: "SST", icono: "🦺" },
+      { id: "TAG", icono: "💧" }
+    ];
+
+    let datos = JSON.parse(localStorage.getItem("plataforma_modelo_v2")) || {
+      "PEOPLE": {
+        archivo: "Tabla de Inventario y Compatibilidad people.xlsx",
+        fecha: "03/12/2026",
+        estatus: "Pendiente",
+        observaciones: "",
+        sustancias: [
+          { nombre: "Cloro Comercial", ubicacion: "Cuarto de Limpieza", min: "5 L", max: "20 L", consumo: "1 L", clase: "Corrosivo / Irritante", pictograma: "🧪 Corrosión", palabra: "Peligro" },
+          { nombre: "Detergente Multiusos", ubicacion: "Comedor", min: "10 L", max: "30 L", consumo: "2 L", clase: "Irritación ocular", pictograma: "❗ Exclamación", palabra: "Atención" }
+        ]
+      },
+      "ENVASADO": {
+        archivo: "Inventario envasado bodega de implementos.xlsx",
+        fecha: "14/12/2026",
+        estatus: "Pendiente",
+        observaciones: "",
+        sustancias: [
+          { nombre: "Sosa Cáustica", ubicacion: "Línea 1 Envasado", min: "50 L", max: "200 L", consumo: "15 L", clase: "Corrosivo cutáneo", pictograma: "🧪 Corrosión", palabra: "Peligro" }
+        ]
+      }
+    };
+
+    let areaActiva = null;
+
+    function guardarDatos() {
+      localStorage.setItem("plataforma_modelo_v2", JSON.stringify(datos));
+      actualizarTodo();
+    }
+
+    function mostrarPagina(id, btn) {
+      document.querySelectorAll(".pagina").forEach(p => p.classList.remove("visible"));
+      document.getElementById(id).classList.add("visible");
+      document.querySelectorAll(".nav-boton").forEach(b => b.classList.remove("activo"));
+      if (btn) btn.classList.add("activo");
+      actualizarTodo();
+    }
+
+    function actualizarTodo() {
+      // Renderizar tarjetas de Áreas
+      const grid = document.getElementById("gridAreas");
+      grid.innerHTML = AREAS.map(a => {
+        const reg = datos[a.id];
+        const cant = reg ? reg.sustancias.length : 0;
+        const badge = cant > 0
+          ? `<div class="badge-pendiente">⏳ ${reg.estatus} (${cant} reg.)</div>`
+          : `<p>Inventario químico oficial</p>`;
+        return `
+          <div class="tarjeta tarjeta-area">
+            <div class="icono">${a.icono}</div>
+            <h3>${a.id}</h3>
+            ${badge}
+            <button type="button" class="boton" onclick="entrarArea('${a.id}')">Entrar a ${a.id}</button>
+          </div>
+        `;
+      }).join("");
+
+      // Contadores y Tabla de Supervisión
+      let pend = 0, aprob = 0, obs = 0;
+      const tbody = document.getElementById("tablaSupervision");
+      tbody.innerHTML = "";
+
+      Object.keys(datos).forEach(area => {
+        const info = datos[area];
+        if (!info.sustancias.length) return;
+        if (info.estatus === "Pendiente") pend++;
+        if (info.estatus === "Aprobado") aprob++;
+        if (info.estatus === "Con observaciones") obs++;
+
+        const colorEstatus = info.estatus === "Aprobado" ? "#DCFCE7;color:#166534"
+          : info.estatus === "Con observaciones" ? "#FEE2E2;color:#991B1B" : "#FEF3C7;color:#B45309";
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${area}</strong></td>
+            <td>📄 ${info.archivo} (${info.sustancias.length} sust.)</td>
+            <td>${info.fecha}</td>
+            <td><span style="background:${colorEstatus}; padding:4px 12px; border-radius:12px; font-size:12px; font-weight:700;">${info.estatus}</span></td>
+            <td style="text-align:center;">
+              <button type="button" class="boton" onclick="revisarEnSupervision('${area}')">👁️ Revisar</button>
+              <button type="button" class="boton boton-rojo" onclick="eliminarArea('${area}')">🗑️ Eliminar</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("contPendientes").textContent = pend;
+      document.getElementById("totalPendientesInicio").textContent = pend;
+      document.getElementById("contAprobados").textContent = aprob;
+      document.getElementById("contObservaciones").textContent = obs;
+
+      if (areaActiva) renderDetalleArea();
+    }
+
+    function entrarArea(id) {
+      areaActiva = id;
+      if (!datos[id]) {
+        datos[id] = { archivo: `Inventario_${id}.xlsx`, fecha: new Date().toLocaleDateString("es-MX"), estatus: "Pendiente", observaciones: "", sustancias: [] };
+      }
+      mostrarPagina("detalleArea");
+    }
+
+    function renderDetalleArea() {
+      const info = datos[areaActiva];
+      document.getElementById("tituloDetalleArea").textContent = `🏢 ${areaActiva}`;
+      document.getElementById("avisoObservacionesArea").style.display = info.estatus === "Con observaciones" ? "block" : "none";
+      document.getElementById("mensajeObservacionesArea").textContent = info.observaciones;
+      document.getElementById("avisoAprobadoArea").style.display = info.estatus === "Aprobado" ? "block" : "none";
+
+      const tbody = document.getElementById("tablaSustanciasArea");
+      tbody.innerHTML = info.sustancias.length ? info.sustancias.map((s, i) => `
+        <tr>
+          <td><strong>${s.nombre}</strong></td>
+          <td>${s.ubicacion}</td>
+          <td>${s.min} / ${s.max}</td>
+          <td>${s.consumo}</td>
+          <td>${s.clase} (${s.pictograma})</td>
+          <td>${s.palabra}</td>
+          <td>
+            <button type="button" class="boton" onclick="editarSustancia(${i})">✏️</button>
+            <button type="button" class="boton boton-rojo" onclick="borrarSustancia(${i})">🗑️</button>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="7" style="text-align:center; color:#64748B;">No hay sustancias registradas aún. Haz clic en "➕ Agregar Sustancia".</td></tr>`;
+    }
+
+    function revisarEnSupervision(area) {
+      areaActiva = area;
+      const info = datos[area];
+      document.getElementById("panelVisualInventario").style.display = "block";
+      document.getElementById("metaArea").textContent = area;
+      document.getElementById("metaFecha").textContent = info.fecha;
+      document.getElementById("badgeEstatusVisual").textContent = info.estatus;
+
+      document.getElementById("cuerpoTablaExcelOficial").innerHTML = info.sustancias.map((s, i) => `
+        <tr>
+          <td>${area}</td>
+          <td><strong>${s.nombre}</strong></td>
+          <td>${s.ubicacion}</td>
+          <td>${s.min}</td>
+          <td>${s.max}</td>
+          <td>${s.consumo}</td>
+          <td>${s.clase}</td>
+          <td>${s.pictograma}</td>
+          <td>${s.palabra}</td>
+          <td>Sí / Sí</td>
+          <td><button type="button" class="boton" onclick="editarSustancia(${i})">✏️ Editar</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function abrirModalNuevaSustancia() {
+      document.getElementById("editIndex").value = "-1";
+      document.getElementById("modalTitulo").textContent = "➕ Agregar Sustancia Química";
+      document.getElementById("editNombre").value = "";
+      document.getElementById("editUbicacion").value = "";
+      document.getElementById("editClase").value = "";
+      document.getElementById("modalEditar").style.display = "flex";
+    }
+
+    function editarSustancia(i) {
+      const s = datos[areaActiva].sustancias[i];
+      document.getElementById("editIndex").value = i;
+      document.getElementById("modalTitulo").textContent = "✏️ Editar Sustancia Química";
+      document.getElementById("editNombre").value = s.nombre;
+      document.getElementById("editUbicacion").value = s.ubicacion;
+      document.getElementById("editMin").value = s.min;
+      document.getElementById("editMax").value = s.max;
+      document.getElementById("editConsumo").value = s.consumo;
+      document.getElementById("editClase").value = s.clase;
+      document.getElementById("editPictograma").value = s.pictograma;
+      document.getElementById("editPalabra").value = s.palabra;
+      document.getElementById("modalEditar").style.display = "flex";
+    }
+
+    function guardarSustancia() {
+      const idx = parseInt(document.getElementById("editIndex").value);
+      const nueva = {
+        nombre: document.getElementById("editNombre").value || "Sustancia sin nombre",
+        ubicacion: document.getElementById("editUbicacion").value || "Planta",
+        min: document.getElementById("editMin").value,
+        max: document.getElementById("editMax").value,
+        consumo: document.getElementById("editConsumo").value,
+        clase: document.getElementById("editClase").value || "General",
+        pictograma: document.getElementById("editPictograma").value,
+        palabra: document.getElementById("editPalabra").value
+      };
+      if (idx >= 0) datos[areaActiva].sustancias[idx] = nueva;
+      else datos[areaActiva].sustancias.push(nueva);
+
+      cerrarModal();
+      guardarDatos();
+      if (document.getElementById("panelVisualInventario").style.display === "block") revisarEnSupervision(areaActiva);
+    }
+
+    function borrarSustancia(i) {
+      datos[areaActiva].sustancias.splice(i, 1);
+      guardarDatos();
+    }
+
+    function eliminarArea(area) {
+      delete datos[area];
+      document.getElementById("panelVisualInventario").style.display = "none";
+      guardarDatos();
+    }
+
+    function darVistoBueno() {
+      datos[areaActiva].estatus = "Aprobado";
+      datos[areaActiva].observaciones = "";
+      guardarDatos();
+      revisarEnSupervision(areaActiva);
+    }
+
+    function abrirModalObservaciones() { document.getElementById("modalObservaciones").style.display = "flex"; }
+    function cerrarModalObs() { document.getElementById("modalObservaciones").style.display = "none"; }
+    function guardarObservaciones() {
+      datos[areaActiva].estatus = "Con observaciones";
+      datos[areaActiva].observaciones = document.getElementById("txtObservaciones").value;
+      cerrarModalObs();
+      guardarDatos();
+      revisarEnSupervision(areaActiva);
+    }
+
+    function cerrarModal() { document.getElementById("modalEditar").style.display = "none"; }
+    function abrirModalLogin() { document.getElementById("modalLoginSupervisor").style.display = "flex"; }
+    function cerrarModalLogin() { document.getElementById("modalLoginSupervisor").style.display = "none"; }
+    function autenticarSupervisor() {
+      const correo = document.getElementById("txtCorreoSupervisor").value.trim();
+      if (!correo) return;
+      document.getElementById("lblCorreoSupervisor").textContent = correo;
+      document.getElementById("infoSupervisorActivo").style.display = "flex";
+      document.getElementById("btnIngresarSupervisor").style.display = "none";
+      cerrarModalLogin();
+    }
+    function cerrarSesionSupervisor() {
+      document.getElementById("infoSupervisorActivo").style.display = "none";
+      document.getElementById("btnIngresarSupervisor").style.display = "inline-block";
+    }
+
+    actualizarTodo();
+  </script>
+</body>
+</html>
